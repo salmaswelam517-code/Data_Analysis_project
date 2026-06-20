@@ -1,0 +1,32 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+df=sns.load_dataset('titanic')
+print(df.head())
+print(df.info())
+print(df.isna().sum())
+avg_age=df['age'].mean()
+df['age']=df['age'].fillna(avg_age)
+most_frequent_town=df['embark_town'].mode()[0]
+df['embark_town']=df['embark_town'].fillna(most_frequent_town)
+df=df.drop(columns=['deck'])
+print(df.isna().sum())
+print(df['survived'].value_counts())
+print(df.groupby('survived')['age'].mean())
+print(df.groupby('sex')['survived'].mean()*100)
+print(df.groupby(['pclass','sex'])['fare'].mean())
+plt.figure(figsize=(12,5))
+plt.subplot(1,2,1)
+sns.countplot(data=df,x='pclass',hue='survived')
+plt.title('number of survivors by passenger class')
+plt.xlabel('passenger class')
+plt.ylabel('number of passengers')
+plt.subplot(1,2,2)
+sns.boxplot(data=df,x='pclass',y='age')
+plt.title('age distribution by passenger class')
+plt.xlabel('passenger class')
+plt.ylabel('age(in years)')
+plt.tight_layout()
+plt.savefig('titanic_analysis.png')
+plt.show()
